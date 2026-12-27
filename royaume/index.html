@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Le Royaume des Princesses</title>
+<meta name="claude:search" content="A talking princess game for a young child who cannot read yet. The child counts snowflakes for an ice queen, traces letters with a unicorn, learns English words with a princess, wins dresses and crowns, and lights up a castle. Also called a preschool learning game, a dress-up game or a first letters and numbers game.">
+<meta name="theme-color" content="#ffc9d6">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="police.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="accueil">
+  <div class="fond" id="royaume"></div>
+  <h1 id="titre"></h1>
+  <button id="moi" aria-label="S'habiller"></button>
+  <button id="lic" aria-label="La licorne"></button>
+  <nav id="quai">
+    <button class="lieu" data-lieu="glace"><i></i><span>Chiffres</span></button>
+    <button class="lieu" data-lieu="foret"><i></i><span>Lettres</span></button>
+    <button id="jouer" aria-label="Jouer"><svg viewBox="0 0 24 24"><path d="M7.500 5.200c0-1.300 1.400-2.100 2.500-1.400l10 6.700c1 .7 1 2.200 0 2.900l-10 6.800c-1.100.7-2.500-.1-2.500-1.400z"/></svg></button>
+    <button class="lieu" data-lieu="lily"><i></i><span>English</span></button>
+    <button class="lieu" id="b-robes"><i></i><span>Robes</span></button>
+  </nav>
+  <button id="b-parents">Parents (appui long)</button>
+</section>
+
+<section id="jeu" hidden>
+  <div class="fond" id="lieu"></div>
+  <div id="points" aria-hidden="true"></div>
+  <button id="perso" aria-label="Répéter"></button>
+  <div id="zone"></div>
+</section>
+
+<section id="robes" hidden>
+  <div class="fond" id="fond-robes"></div>
+  <div id="modele"></div>
+  <div id="onglets"></div>
+  <div id="choix"></div>
+  <button id="fini" class="rond" aria-label="J'ai fini"><svg viewBox="0 0 24 24"><path class="t" d="M5 12.500l4.500 4.500L19 7.500"/></svg></button>
+</section>
+
+<section id="cadeau" hidden><div class="fond" id="fond-cadeau"></div><div class="rayons"></div><button id="boite" aria-label="Ouvrir le cadeau"></button></section>
+<section id="nuit" hidden><div class="fond" id="fond-nuit"></div><div id="lune"></div><div id="dodo"></div><button id="matin" class="rond" aria-label="Nouvelle journée"></button></section>
+
+<button id="maison" class="rond" hidden aria-label="Maison"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" d="M12 4 3.800 11h2.400v8.300h4V14.500h3.600v4.800h4V11h2.400z"/></svg></button>
+
+<section id="parents" hidden><div class="feuille" id="feuille"></div></section>
+<div id="iris" aria-hidden="true"></div>
+<canvas id="magie" aria-hidden="true"></canvas>
+<div id="charge" aria-hidden="true"><div class="fig-charge"></div><div class="barre"><i></i></div></div>
+
+<script src="phrases.js"></script>
+<script src="images.js"></script>
+<script src="dessins.js"></script>
+<script src="son.js"></script>
+<script src="magie.js"></script>
+<script src="jeu.js"></script>
+<script src="voix-fr.js" async></script>
+<script src="voix-en.js" async></script>
+<script>
+// Copie pour les copains : dit à la page d'accueil si on est au menu ou en pleine partie.
+(() => { let avant; setInterval(() => { let m = true; try { m = !!(!document.querySelector('#accueil').hidden && document.querySelector('#parents').hidden && !document.querySelector('#accueil').classList.contains('vue')); } catch {} if (m!==avant) { avant = m; parent.postMessage({ jeu:m ? 'menu' : 'partie' },'*'); } }, 200); })();
+</script>
+</body>
+</html>
