@@ -156,9 +156,26 @@ section{position:fixed;inset:0;overflow:hidden}
 /* Poudre de fée, iris, chargement */
 #magie{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #iris{position:fixed;left:50%;top:50%;width:0;height:0;z-index:7;pointer-events:none}#iris::before{content:"";position:absolute;width:300vmax;height:300vmax;left:-150vmax;top:-150vmax;opacity:0;background:radial-gradient(circle,#0000 0 12.5vmax,#fff3b8 12.7vmax 13.4vmax,#ff8fbf 13.6vmax 17vmax,#f2589a 17.2vmax)}
-#iris.va::before{animation:iris .95s cubic-bezier(.55,0,.35,1)}@keyframes iris{0%{transform:scale(.02);opacity:1}18%{transform:scale(.02);opacity:1}100%{transform:scale(6);opacity:1}}
+#iris.va::before{animation:iris .95s cubic-bezier(.55,0,.35,1)}@keyframes iris{0%{transform:scale(.36);opacity:1}18%{transform:scale(.36);opacity:1}100%{transform:scale(6);opacity:1}}
 #charge{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:26px;background:radial-gradient(circle at 50% 42%,#ffd9ea,#ff8fbf 60%,#e0508f);transition:opacity .8s}#charge.fini{opacity:0;pointer-events:none}.fig-charge{width:min(46vh,60vw);height:min(46vh,60vw);animation:presente 3s infinite}
 .barre{width:min(420px,66vw);height:26px;border-radius:16px;padding:4px;background:#a3175a66;border:3px solid #fff6d6;box-shadow:0 0 0 3px #e9a62a}.barre i{display:block;height:100%;width:3%;border-radius:12px;background:linear-gradient(#fffbe0,#ffd84f 50%,#f0a020);transition:width .3s}
+
+/* Étoiles, amis, code de papa */
+#points{gap:min(8px,.8vw)}#points span{width:min(44px,calc(58vw/var(--n,8)))!important;height:auto!important;aspect-ratio:1}
+.cadre>.ami{position:absolute;left:69%;bottom:-1%;width:36%;height:auto;filter:drop-shadow(0 6px 5px #3d174d59);transform-origin:50% 100%;animation:ami 3.2s ease-in-out infinite}@keyframes ami{0%,60%,100%{transform:none}70%{transform:translateY(-7%) scale(.97,1.04)}80%{transform:scale(1.05,.95)}}
+.cadre>.ami.vole{left:72%;bottom:62%;width:25%;animation:amivole 3.6s ease-in-out infinite}@keyframes amivole{50%{transform:translateY(-14%) rotate(6deg)}}
+.valide{position:relative;width:min(15vh,104px)!important;height:auto!important;aspect-ratio:1;margin:0 auto;opacity:.35;filter:grayscale(.7);background:radial-gradient(circle at 50% 22%,#c9f7d6 0,#55cf88 40%,#219657 100%);box-shadow:0 0 0 4px #e9a62a,var(--pose),inset 0 -7px 10px #0d6a3866,inset 0 7px 8px #ffffff80}.valide.pret{opacity:1;filter:none}
+.tas.libre,.plateau.libre{display:grid;grid-template-columns:repeat(var(--col),auto);--t:min(13vh,calc(46vw/var(--col)),118px)}.plateau.libre{padding:12px 18px}.libre .truc,.libre .case{width:var(--t)}.libre.deux{--t:min(10vh,calc(46vw/var(--col)),100px);gap:min(1.2vh,12px)}
+.case.but{box-shadow:0 0 0 5px #ffb41f,0 0 16px #ffd84f}.case.hors{opacity:.4}.modele.image .objet{width:min(20vh,180px);height:min(20vh,180px)}.suite{margin-bottom:1vh}
+#jauge{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:min(10px,1vw);padding:10px 20px;border-radius:50px;background:#ffffffb8;border:3px solid #fff;box-shadow:0 0 0 3px #efb02f,0 10px 20px #2d124a80}#jauge[hidden]{display:none}#jauge span{width:min(54px,calc(74vw/14))}#jauge img{width:100%;height:auto;display:block;filter:grayscale(1) brightness(1.5) opacity(.35)}#jauge .oui img{filter:none;animation:gagnecoeur .8s cubic-bezier(.3,1.7,.5,1)}
+#boite.attend{height:min(64vh,80vw);margin-top:-12vh}
+#accueil.dort #jouer{animation:none;filter:saturate(.45)}#accueil.dort #jouer::after{content:"";position:absolute;right:-14%;top:-14%;width:58%;aspect-ratio:1;background:url(img/o_moon.webp) center/contain no-repeat;filter:drop-shadow(0 4px 6px #3d174d80)}#accueil.dort .lieu[data-lieu]>i{filter:saturate(.4) brightness(.9)}
+#code{background:#1b1d58}#code .nuages{opacity:.22}#garde{position:absolute;left:4vw;bottom:3vh;width:38vh;height:46vh}
+#coffre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:min(2.6vh,22px);justify-items:center;padding:min(3.4vh,28px) min(4.5vh,38px);border-radius:44px;background:#fff8efeb;box-shadow:0 0 0 5px #efb02f,0 0 0 8px #b8730f,0 20px 40px #0008}
+#saisie{display:flex;gap:18px}#saisie i{width:min(4vh,28px);aspect-ratio:1;border-radius:50%;background:#e9d3df;box-shadow:inset 0 3px 5px #8b236759}#saisie i.oui{background:radial-gradient(circle at 35% 28%,#fff,#ffb1d3 30%,#ee3f86)}
+#pave{display:grid;grid-template-columns:repeat(3,auto);gap:min(1.9vh,16px)}#pave button,#pave span{width:min(13vh,88px);aspect-ratio:1}#pave button{border-radius:50%;font:inherit;font-weight:700;font-size:min(6.4vh,42px);color:#8b2367;display:grid;place-items:center;background:linear-gradient(#fff,#ffe1ee);border:3px solid #fff;box-shadow:0 0 0 3px #efb02f,0 5px 0 3px #b8730f}#pave button:active{transform:translateY(4px)}#pave svg{width:50%}#pave.bloque{opacity:.3;pointer-events:none}
+#onglets button{width:min(100px,13.2vh)}
+@media(orientation:portrait){#onglets button{width:min(12.500vw,84px)!important}#onglets{gap:min(14px,1.5vw)!important}#garde{left:50%;margin-left:-19vh;width:38vh;height:30vh}#coffre{top:38%}.valide{width:min(16vw,10vh)!important}}
 
 @media(orientation:portrait){
  #jeu{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,27%)}#perso{grid-row:2;height:100%}#perso::before{left:calc(50% - 13vh);right:calc(50% - 13vh)}#zone{grid-row:1}.carte{width:min(27vw,22vh)}.ardoise{height:min(56vh,92vw)}.truc,.case{width:min(17vw,11vh)}
