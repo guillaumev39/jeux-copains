@@ -4,10 +4,28 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Mission Espace</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- commun -->
+<meta name="description" content="Une fusée, des astéroïdes et des boss, seul ou à deux. Gratuit, sans pub, sans compte.">
 <meta name="theme-color" content="#050817">
-<link rel="stylesheet" href="police.css?v=30">
-<link rel="stylesheet" href="style.css?v=30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Les jeux des copains">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Mission Espace">
+<meta property="og:description" content="Une fusée, des astéroïdes et des boss, seul ou à deux. Gratuit, sans pub, sans compte.">
+<meta property="og:url" content="https://jeux.koyume.fr/espace/">
+<meta property="og:image" content="https://jeux.koyume.fr/partage/espace.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/commun.js" data-jeu="espace"></script>
+<!-- /commun -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="police.css?v=30a">
+<link rel="stylesheet" href="style.css?v=30a">
 </head>
 <body>
 <canvas id="scene" aria-label="Mission Espace, jeu de vaisseaux"></canvas>
@@ -19,12 +37,14 @@
 <script>
 // Chargement dans l'ordre, avec une vraie barre de progression. Marche aussi en ouvrant le fichier directement.
 (() => {
-  const L = [['three.js',580],['modeles.js',2900],['sons.js',450],['voix.js',620],['rendu.js',28],['audio.js',5],['mondes.js',26],['jeu.js',40],['interface.js',34]], T = L.reduce((a, l) => a+l[1], 0), C = document.getElementById('charge'); let f = 0;
+  const L = [['three.js',580],['modeles.js',2900],['rendu.js',28],['audio.js',5],['mondes.js',26],['jeu.js',40],['interface.js',34]], T = L.reduce((a, l) => a+l[1], 0), C = document.getElementById('charge'); let f = 0;
   const rate = t => { C.classList.add('non'); C.querySelector('span').textContent = t; };
   addEventListener('error', e => { if (!window.PRET) rate('La fusée ne démarre pas. Recharge la page.'); });
   if (!document.createElement('canvas').getContext('webgl2')) return rate('Ce navigateur est trop ancien pour la 3D. Essaie avec Chrome, Edge, Firefox ou Safari à jour.');
-  for (const [n, p] of L) { const s = document.createElement('script'); s.src = n+'?v=30'; s.async = false; s.onload = () => { f += p; C.querySelector('u').style.transform = `scaleX(${f/T})`; }; s.onerror = () => rate('Le jeu n’a pas pu se charger. Vérifie ta connexion et recharge la page.'); document.body.append(s); }
+  for (const [n, p] of L) { const s = document.createElement('script'); s.src = n+'?v=30a'; s.async = false; s.onload = () => { f += p; C.querySelector('u').style.transform = `scaleX(${f/T})`; }; s.onerror = () => rate('Le jeu n’a pas pu se charger. Vérifie ta connexion et recharge la page.'); document.body.append(s); }
 })();
+// Les bruitages et les voix arrivent après le premier écran.
+window.SONS_PRETS = new Promise(ok => { const t = setInterval(() => { if (!window.PRET) return; clearInterval(t); Promise.all(['sons.js','voix.js'].map(n => new Promise(r => { const s = document.createElement('script'); s.src = n+'?v=30a'; s.onload = s.onerror = r; document.body.append(s); }))).then(ok); }, 150); });
 </script>
 </body>
 </html>

@@ -185,3 +185,23 @@ section{position:fixed;inset:0;overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.g,.rayons,.nuages img,.ballon,.papillon,.drapeau,.rayon,#jouer,#fini,.truc .objet,.grande>*,#lune{animation:none!important}}
 @media(max-height:560px) and (orientation:landscape){#robes{padding-right:120px;grid-template-columns:minmax(0,36%) 72px minmax(0,1fr);--px:18vw}#choix{gap:9px}#choix button{border-width:3px;border-radius:20px}#jeu{padding-top:88px}#points span{width:34px;height:34px}.rond{width:66px;height:66px}.carte{border-radius:24px}.ardoise{border-radius:30px}#fini{width:76px;height:76px}#onglets{gap:8px}#onglets button{border-radius:18px;padding:5px}}
+
+/* copie des copains : mot sous la barre, consigne écrite, gros bouton Jouer */
+#mot-charge{display:block;margin-top:16px;font-size:20px;font-weight:600;color:#6b2a55;text-align:center}
+#consigne{position:fixed;z-index:14;left:50%;width:max-content;top:calc(var(--h-consigne,92px) + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:min(720px,calc(100vw - 24px));padding:7px 7px 7px 22px;border-radius:32px;background:#fff;color:#4a2350;box-shadow:0 4px 0 #e7c3dc,0 10px 24px -8px #4a235066;pointer-events:none}
+#consigne p{margin:0;font-size:clamp(17px,2.6vmin,22px);font-weight:600;line-height:1.2;text-wrap:balance}
+#consigne button{pointer-events:auto;flex:none;display:flex;align-items:center;gap:6px;min-width:50px;height:50px;padding:0 18px 0 12px;border-radius:25px;background:#a13e86;color:#fff;font:600 16px/1 Fredoka,sans-serif}#consigne svg{width:26px;height:26px;fill:currentColor}#consigne .t{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.go{display:flex;align-items:center;gap:14px;padding:20px 40px 22px 30px;border-radius:50px;background:linear-gradient(#ff8fbc,#e0487b);color:#fff;font:700 34px/1 Fredoka,sans-serif;box-shadow:0 7px 0 #a52a58,0 16px 26px -8px #4a235080;animation:go 1.8s ease-in-out infinite}.go svg{width:42px;height:42px;fill:currentColor}@keyframes go{50%{transform:scale(1.05)}}
+@media(max-width:620px){#consigne button{width:50px;padding:0;justify-content:center}#consigne span{display:none}}
+@media(prefers-reduced-motion:reduce){.go{animation:none}}
+#b-parents{right:calc(76px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top))}
+/* téléphone debout : le gros bouton Jouer passe au-dessus des quatre lieux */
+@media(max-width:620px) and (orientation:portrait){#jouer{position:absolute;left:50%;bottom:calc(100% + 22px);margin-left:-56px;width:112px}#quai{gap:2vw}.lieu>i{width:19vw}#moi,#lic{bottom:22vh}}
+
+@media(max-width:900px) and (orientation:portrait){#points{left:102px!important;right:76px!important;width:auto!important;max-width:none!important;transform:none!important;margin:0!important}}
+@media(max-width:620px) and (orientation:portrait){#points{gap:2px!important;padding-left:6px!important;padding-right:6px!important}#points span{width:auto!important;height:auto!important;flex:1;min-width:0;aspect-ratio:1}}
+@media(max-width:900px) and (orientation:portrait){#points{justify-content:center}}
+/* téléphone couché : la consigne descend à gauche, pour ne pas cacher le dessin */
+@media(max-height:560px) and (orientation:landscape){#consigne{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:10px;transform:none;max-width:44vw;padding-left:16px;gap:10px}#consigne p{font-size:16px}#consigne button{width:50px;padding:0;justify-content:center}#consigne span{display:none}}
+/* robes : le bouton muet passe sous « J'ai fini » */
+body:has(#robes:not([hidden])) .c-muet{top:calc(112px + env(safe-area-inset-top))}

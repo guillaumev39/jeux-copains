@@ -1,0 +1,41 @@
+// Commun aux quatre jeux : bouton « ← Jeux », son coupé ou non, son débloqué sur iPhone et iPad, plein écran, hors ligne.
+(() => {
+  const JEU = document.currentScript?.dataset.jeu, CLE = 'copains-muet', suit = [], contextes = new Set();
+  let muet = false; try { muet = localStorage.getItem(CLE)==='1'; } catch {}
+
+  // ---------- Son : tout passe par un seul robinet ----------
+  const Base = window.BaseAudioContext, prise = Base && Object.getOwnPropertyDescriptor(Base.prototype,'destination'), robinets = new WeakMap();
+  if (prise?.get) Object.defineProperty(Base.prototype, 'destination', { ...prise, get() {
+    const vraie = prise.get.call(this); if (!(this instanceof AudioContext)) return vraie;
+    if (!robinets.has(this)) { const g = this.createGain(); g.gain.value = muet ? 0 : 1; g.connect(vraie); robinets.set(this,g); contextes.add(this); }
+    return robinets.get(this); } });
+  // Au premier geste, on réveille le son : sinon iPhone et iPad le gardent coupé sans rien dire.
+  const reveille = () => { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} for (const c of contextes) if (c.state!=='running' && c.state!=='closed') { c.resume().catch(() => {}); try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1,1,22050); s.connect(prise.get.call(c)); s.start(); } catch {} } };
+  for (const e of ['pointerdown','touchend','click','keydown']) addEventListener(e, () => { reveille(); setTimeout(reveille,0); }, true);
+
+  window.COPAINS = { jeu:JEU, get muet() { return muet; }, surMuet(f) { suit.push(f); f(muet); },
+    set muet(v) { muet = !!v; try { localStorage.setItem(CLE, muet ? '1' : '0'); } catch {} for (const c of contextes) robinets.get(c).gain.setTargetAtTime(muet ? 0 : 1, c.currentTime, .02); suit.forEach(f => f(muet)); } };
+
+  // ---------- Bouton retour et bouton muet ----------
+  if (JEU) {
+    const st = document.createElement('style'); st.textContent = `
+.c-retour,.c-muet{position:fixed;z-index:60;box-sizing:border-box;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:center;gap:7px;min-width:52px;height:52px;border:0;border-radius:26px;background:#fff7e6;color:#1f3350;font:600 17px/1 Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #1f335055,0 0 0 1px #1f33501a;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-retour{left:calc(12px + env(safe-area-inset-left));padding:0 18px 0 13px}.c-muet{right:calc(12px + env(safe-area-inset-right));width:52px;padding:0}
+.c-retour[hidden],.c-muet[hidden]{display:none}.c-retour:active,.c-muet:active{transform:translateY(2px);box-shadow:0 2px 0 #1f335055}.c-retour:focus-visible,.c-muet:focus-visible{outline:4px solid #1f3350;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.c-retour svg,.c-muet svg{width:27px;height:27px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.c-muet .non,.c-muet.coupe .oui{display:none}.c-muet.coupe .non{display:inline}.c-muet.coupe{background:#ffd9d3;color:#9b2a1a}body:has(#hud:not([hidden])) .c-muet{top:calc(84px + env(safe-area-inset-top));opacity:.88}`;
+    document.head.append(st);
+    const a = document.createElement('a'); a.className = 'c-retour'; a.href = '/'; a.setAttribute('aria-label','Retour à tous les jeux');
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v9.500h4.300v-5h3.400v5H18V10"/></svg>← Jeux';
+    const pose = () => { document.body.append(a);
+      if (JEU==='royaume' || JEU==='espace') { const m = document.createElement('button'); m.className = 'c-muet'; m.type = 'button'; m.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="oui" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="non" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg>';
+        m.onclick = () => { m.blur(); COPAINS.muet = !muet; }; COPAINS.surMuet(v => { m.classList.toggle('coupe', v); m.setAttribute('aria-label', v ? 'Remettre le son' : 'Couper le son'); m.setAttribute('aria-pressed', v); }); document.body.append(m); } };
+    document.body ? pose() : addEventListener('DOMContentLoaded', pose);
+    // Chaque jeu dit s'il est à son menu ou en pleine partie : pendant une partie, sa maison ramène d'abord au menu du jeu.
+    addEventListener('message', e => { if (e.source!==window) return; const d = e.data || {};
+      if (d.jeu) { a.hidden = d.jeu!=='menu'; document.documentElement.classList.toggle('en-partie', a.hidden); }
+      if (d.plein) { const la = document.fullscreenElement || document.webkitFullscreenElement, r = document.documentElement; try { if (la) { if (d.plein==='bascule') (document.exitFullscreen||document.webkitExitFullscreen).call(document); } else (r.requestFullscreen||r.webkitRequestFullscreen)?.call(r)?.catch?.(() => {}); } catch {} } });
+  }
+
+  // ---------- Jouer sans internet ----------
+  if ('serviceWorker' in navigator && isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope:'/', updateViaCache:'none' }).catch(() => {}));
+})();

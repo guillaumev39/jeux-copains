@@ -36,7 +36,16 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sal
 // Les phrases enregistrées avec son prénom
 const direTel = SON.dire, plat = t => t.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();
 SON.dire = k => direTel([k].flat(3).map(x => AVEC_PRENOM[x] && plat(E.nom)===plat(PRENOM) ? x+'_ap' : x));
-SON.attendre = async () => { for (let i=0;i<80 && !(window.VOIX?.fr && window.VOIX?.en);i++) await pause(100); };
+// Les phrases de chaque lieu, préparées en silence quand on y entre.
+const MOTIFS = { glace:/^(l_glace|don_|n\d|ch_\d|ce_\d|oc_\d|tr_\d|combien|quel|suite|manque|trop|valide|encore2|br\d)/, foret:/^(l_foret|nl_|ch_[A-Z]|ce_[A-Z]|oc_[A-Z]|tr_[A-Z]|mi_|prenom|encore|br\d)/, lily:/^en_/, tout:/^(bonjour|regle|l_|en_lily|en_dressing|br\d|allume|etoiles|bientot|plein|cadeau|nuit)/ };
+// La consigne reste écrite, avec un bouton pour la réécouter : on peut jouer sans le son.
+let question = null, derniere = null, fermeture; const estQuestion = k => /^(don_|en_don_|ch_|tr_|mi_|en_q_|en_b_|combien$|quel$|suite$|prenom$|cadeau$)/.test(k);
+const ecris = t => { const c = $('#consigne'); c.firstElementChild.textContent = (t||'').replace(/ ([?!:;])/g,'\u00a0$1'); c.hidden = !t; }, oublie = () => { question = derniere = null; ecris(''); };
+SON.surPhrase = (k, t) => { if (!t) return; if (estQuestion(k)) question = { k, t }; else if (/^(oc_|en_o|br\d|en_br|prenom2|plein)/.test(k)) question = null; derniere = { k, t }; ecris(t); };
+setInterval(() => { if (SON.parle) { clearTimeout(fermeture); fermeture = 0; return; } if (question) return ecris(question.t); if (derniere && !fermeture) fermeture = setTimeout(() => { fermeture = 0; if (!SON.parle && !question) ecris(''); }, 2600); }, 250);
+$('#consigne button').onclick = () => { const q = question; if (q && !$('#jeu').hidden) repeter(); else if (q || derniere) SON.dire((q || derniere).k); };
+// Pendant l'accueil d'un lieu, l'écran n'est jamais vide : un gros bouton permet de commencer tout de suite.
+const entree = (o, ...k) => { $('#zone').innerHTML = `<button class="go"><svg viewBox="0 0 24 24"><path d="M7.500 5.200c0-1.300 1.400-2.100 2.500-1.400l10 6.700c1 .7 1 2.200 0 2.900l-10 6.800c-1.100.7-2.500-.1-2.500-1.400z"/></svg>Jouer !</button>`; return o.attends(new Promise(ok => { $('#zone .go').onclick = () => { SON.tais(); SON.fx('clic'); ok(); }; SON.dire(k).then(ok); })).then(() => { $('#zone').innerHTML = ''; }); };
 
 const CADEAUX = [['robe','glace'],['couronne','haute'],['robe','etoiles'],['magie','ailes'],['robe','volants'],['magie','baguette'],['robe','sirene'],['couronne','fleurs'],['robe','coeurs'],['magie','cape'],['robe','arcenciel'],['couronne','glacee'],
   ['ami','cat'],['ami','rabbit'],['ami','duck'],['ami','dog'],['ami','butterfly'],['ami','bear'],['ami','bird'],['ami','unicorn']];
@@ -56,7 +65,7 @@ const saute = (q = '#perso') => geste(q,'saute',1000), doute = () => geste('#per
 const montre = (id, maison) => { if ($('#'+id).hidden) iris(); $('#jeu').classList.remove('seul'); $('#cadeau').classList.remove('eclaire'); for (const s of ['accueil','jeu','robes','cadeau','nuit']) $('#'+s).hidden = s!==id; $('#maison').hidden = !maison; $('#accueil').classList.remove('vue'); };
 const tour = f => { const moi = ++jet; SON.tais(); const vivant = () => { if (moi!==jet) throw STOP; }; const outils = { vivant, dis:async (...k) => { await SON.dire(k); vivant(); }, attends:async p => { const r = await p; vivant(); return r; } }; f(outils).catch(e => { if (e!==STOP) { console.error(e); accueil(); } }); };
 function accueil() {
-  jet++; SON.tais(); SON.mode('accueil'); montre('accueil'); dessineAccueil(); orateur('#moi'); MAGIE.air(fen()<8 ? 'neige' : 'petales'); MAGIE.pluie(fen()<8 ? 60 : 14);
+  jet++; SON.tais(); oublie(); SON.mode('accueil'); montre('accueil'); dessineAccueil(); orateur('#moi'); MAGIE.air(fen()<8 ? 'neige' : 'petales'); MAGIE.pluie(fen()<8 ? 60 : 14);
 }
 const lettrage = t => `<span class="contour" aria-hidden="true">${t}</span><span class="lettrage">${t}</span>`;
 function dessineAccueil() {
@@ -212,7 +221,7 @@ const jouer = seul => tour(async o => {
   $('#points').innerHTML = Array.from({ length:nb },(_,i) => `<span class="${i<debut ? 'oui' : ''}">${image(f_[i]==='1' ? 'o_star' : 'o_heart')}</span>`).join('');
   for (let i=debut;i<nb;i++) {
     const l = suite[i%suite.length], L = LIEUX[l]; $('#jeu').classList.remove('seul');
-    $('#zone').innerHTML = ''; $('#perso').innerHTML = L.qui(); if (ici!==l) { $('#lieu').innerHTML = FONDS[L.fond]; SON.mode(l); if (i>debut) iris(); orateur('#perso'); MAGIE.air({ glace:'cristaux', foret:'lucioles', lily:'poussiere' }[l]); MAGIE.pluie(10); SON.fx('magie'); if (!faits[l]) await o.dis(L.bonjour); if (i===0 && !E.et) await o.dis('regle'); ici = l; }
+    question = null; $('#zone').innerHTML = ''; $('#perso').innerHTML = L.qui(); if (ici!==l) { $('#lieu').innerHTML = FONDS[L.fond]; SON.mode(l); if (i>debut) iris(); orateur('#perso'); MAGIE.air({ glace:'cristaux', foret:'lucioles', lily:'poussiere' }[l]); MAGIE.pluie(10); SON.fx('magie'); SON.prepare(MOTIFS[l], true); if (!faits[l]) await entree(o, L.bonjour, ...(i===0 && !E.et ? ['regle'] : [])); ici = l; }
     const f = faits[l] || (faits[l] = []), P = L.jeux.filter(possible); let c = P.filter(j => !f.includes(j)); if (!c.length) c = P.filter(j => j!==f[f.length-1] && j!=='prenom'); const j = hasard(c); f.push(j);
     reussi = false; await JEUX[j](o); o.vivant(); const pt = $$('#points span')[i]; f_ += reussi ? '1' : '0'; if (reussi) { E.et++; pt.innerHTML = image('o_star'); SON.fx('magie',.5); } pt.classList.add('oui'); E.cours = { j:E.cours?.j || jourJ(), f:f_ }; garde(); await o.attends(pause(350));
   }
@@ -245,7 +254,7 @@ let finRobes = null, onglet = 'robe';
 const RAYONS = { robe:ROBES, couleur:COUL, couronne:COURONNES, cheveux:Object.keys(CHEVEUX), magie:MAGIES, ami:['rien',...CADEAUX.filter(c => c[0]==='ami').map(c => c[1])] };
 const ICONES = { robe:() => robeSeule('bal',E.tenue.couleur), couleur:() => `<svg viewBox="0 0 100 100">${COUL.slice(0,6).map((c,i) => `<circle cx="${50+30*Math.cos(i*1.047)}" cy="${50+30*Math.sin(i*1.047)}" r="17" fill="${TEINTES[c][0]}"/>`).join('')}</svg>`, couronne:() => objet('crown'), cheveux:() => tete({ cheveux:E.tenue.cheveux, couronne:'' }), magie:() => objet('wand'), ami:() => objet('rabbit') };
 const tete = t => princesse({ ...E.tenue, magie:'rien', ...t }, VB_TETE);
-function robes(o = 'robe') { onglet = o; montre('robes',true); SON.mode('robes'); orateur(''); MAGIE.air('poussiere'); MAGIE.pluie(8); $('#fond-robes').innerHTML = FONDS.boudoir; $('#modele').innerHTML = princesse(E.tenue); rayon(); }
+function robes(o = 'robe') { oublie(); onglet = o; montre('robes',true); SON.mode('robes'); orateur(''); MAGIE.air('poussiere'); MAGIE.pluie(8); $('#fond-robes').innerHTML = FONDS.boudoir; $('#modele').innerHTML = princesse(E.tenue); rayon(); }
 function rayon() {
   $('#onglets').innerHTML = Object.keys(RAYONS).map(k => `<button data-o="${k}" class="${k===onglet ? 'oui' : ''}" aria-label="${k}">${ICONES[k]()}</button>`).join('');
   $('#choix').innerHTML = RAYONS[onglet].map(v => { const ok = ouvert(onglet,v), T = E.tenue; return `<button data-v="${v}" aria-label="${v}" class="${T[onglet]===v ? 'oui' : ''} ${ok ? '' : 'ferme'}">${!ok ? PAQUET : onglet==='robe' ? robeSeule(v,T.couleur) : onglet==='couleur' ? `<i style="background:${TEINTES[v][0]}"></i>` : onglet==='magie' ? princesse({ ...T, magie:v, ami:'rien' }) : onglet==='ami' ? (v==='rien' ? princesse({ ...T, ami:v }) : objet(v)) : tete({ [onglet]:v })}</button>`; }).join('');
@@ -290,5 +299,6 @@ SON.musique(E.opt.musique); accueil();
   await Promise.race([Promise.all(l.map(x => (x.complete ? Promise.resolve() : new Promise(r => { x.onload = x.onerror = r; })).then(barre))), pause(8000)]); await pause(350);
   $('#charge').classList.add('fini'); $('#accueil').classList.add('entree'); setTimeout(() => { $('#charge').hidden = true; },900); setTimeout(() => $('#accueil').classList.remove('entree'),3600);
   // la suite se charge pendant qu'elle regarde
+  window.PREMIER_ECRAN = performance.now(); await new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout:3000 }) : setTimeout(r,800)); if (!navigator.connection?.saveData) SON.prepare(MOTIFS.tout);
   for (const x of ['d_glace','d_glace_av','d_foret','d_foret_av','d_chambre','d_boudoir','d_cadeau',...MOTS.map(m => 'o_'+m),'o_candle']) { const m = new Image(); m.src = `img/${x}.webp`; await new Promise(r => { m.onload = m.onerror = r; }); }
 })();

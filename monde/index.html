@@ -4,17 +4,34 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Le Tour du Monde</title>
-<meta name="claude:search" content="A 3D geography game for a young child who cannot read yet, in French and English. The player spins a toy-like globe, flies a red plane, a rocket or a pteranodon to sixty countries, meets a talking animal or a 3D symbol in each one, learns flags and capitals, and puts countries back in place like puzzle pieces, and visits seas, oceans, the North Pole and the South Pole. Also called a globe game, a country-learning game or a world map puzzle.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238fd0d3'/%3E%3Cg transform='translate(-2 18) scale(.72)'%3E%3Cpath fill='%23c9432c' d='M12 24 34 20l16 30-24 4z'/%3E%3Cpath fill='%23ee5f45' d='M8 52c18-4 40-12 70-14 26-2 48 2 50 18 1 16-16 24-40 24-34 0-64-12-80-28z'/%3E%3Cpath fill='%23fff7e6' d='M19 58c24 6 60 10 107 4-6 12-20 18-38 18-30 0-54-9-69-22z'/%3E%3Cpath fill='%23f9bc3c' d='M40 62c18-3 40-2 56 4 5 2 4 8-2 8-22 1-44-1-58-6-4-2-1-5 4-6z'/%3E%3C/g%3E%3C/svg%3E">
+<!-- commun -->
+<meta name="description" content="60 pays à trouver sur un globe en 3D, avec des animaux qui parlent. Gratuit, sans pub, sans compte.">
 <meta name="theme-color" content="#2f9fe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Les jeux des copains">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Tour du Monde">
+<meta property="og:description" content="60 pays à trouver sur un globe en 3D, avec des animaux qui parlent. Gratuit, sans pub, sans compte.">
+<meta property="og:url" content="https://jeux.koyume.fr/monde/">
+<meta property="og:image" content="https://jeux.koyume.fr/partage/monde.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/commun.js" data-jeu="monde"></script>
+<!-- /commun -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="stylesheet" href="police.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/polices/fredoka.css">
+<link rel="stylesheet" href="/polices/carte.css">
+<link rel="stylesheet" href="style.css?v=14bd48">
 </head>
 <body class="attend">
 <canvas id="c" aria-label="Planète en 3D"></canvas>
 
-<div id="charge"><h1></h1><div class="piste"><i id="jauge"></i><span class="avion-c"></span></div><p hidden>La connexion a coupé. <button onclick="location.reload()">Réessayer</button></p></div>
+<div id="charge"><h1></h1><div class="piste"><i id="jauge"></i><span class="avion-c"></span></div><small id="mot-charge">L’avion décolle…</small><p hidden>La connexion a coupé. <button onclick="location.reload()">Réessayer</button></p></div>
 
 <section id="accueil" class="ecran" hidden>
   <h1 id="logo"></h1>
@@ -33,7 +50,7 @@
   <h2 id="titre" hidden></h2>
   <button id="gauche" class="btn rond tourne" aria-label="Tourner à gauche"><svg viewBox="0 0 24 24"><path class="t" d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
   <button id="droite" class="btn rond tourne" aria-label="Tourner à droite"><svg viewBox="0 0 24 24"><path class="t" d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
-  <button id="ami" hidden><span class="hublot"><span class="fond"><img alt=""></span></span><span class="bulle"><b></b><em></em><i class="hp"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="t" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></i></span></button>
+  <button id="ami" hidden><span class="hublot"><span class="fond"><img alt=""></span></span><span class="bulle"><small class="quoi"></small><b></b><em></em><i class="hp"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="t" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span>Réécouter</span></i></span></button>
   <button id="suite" class="btn gros corail" hidden aria-label="Continuer"><svg viewBox="0 0 24 24"><path class="t" d="M5 12h13M12.5 6 18.5 12l-6 6"/></svg></button>
   <button id="ampoule" class="btn rond soleil" hidden aria-label="Un indice"><svg viewBox="0 0 24 24"><path d="M12 2.800a6.6 6.6 0 0 0-3.9 11.900c.7.6 1 1.2 1 2.100h5.800c0-.9.3-1.5 1-2.100A6.6 6.6 0 0 0 12 2.800z"/><path class="t" d="M9.8 19.300h4.400M10.8 21.700h2.4"/></svg></button>
   <div id="etiq" hidden></div>
@@ -41,7 +58,7 @@
 
 <div id="noms" aria-hidden="true"></div>
 <button id="maison" class="btn rond" hidden aria-label="Accueil"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 4 3.8 11h2.400v8.300h4V14.500h3.600v4.800h4V11h2.400z"/></svg></button>
-<div id="coin"><button id="musique" class="btn rond" aria-label="Musique"><svg viewBox="0 0 24 24"><path class="t" d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17" r="2.8"/><circle cx="16.5" cy="15" r="2.8"/><path class="non" d="M4 4l16 16"/></svg></button><button id="plein" class="btn rond" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path class="t" d="M4.5 9V4.500H9M15 4.500h4.500V9M19.5 15v4.500H15M9 19.500H4.500V15"/></svg></button></div>
+<div id="coin"><button id="musique" class="btn rond" aria-label="Couper ou remettre le son"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="t oui" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="non" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><button id="plein" class="btn rond" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path class="t" d="M4.5 9V4.500H9M15 4.500h4.500V9M19.5 15v4.500H15M9 19.500H4.500V15"/></svg></button></div>
 
 <section id="album" class="voile page" hidden><header><h2></h2><span class="jauge-p"><i></i></span><b></b></header><div class="cartes" id="cartes"></div></section>
 <section id="choix" class="voile" hidden><div></div></section>
@@ -50,8 +67,8 @@
 <div id="volet" hidden aria-hidden="true"></div>
 <section id="parents" class="voile page" hidden><div class="feuille"></div></section>
 
-<script src="images.js"></script>
-<script src="interface.js"></script>
+<script src="images.js?v=26a039"></script>
+<script src="interface.js?v=d22fc6"></script>
 <script>
 // Copie pour les copains : dit à la page d'accueil si on est au menu ou en pleine partie.
 (() => { let avant; setInterval(() => { let m = true; try { m = !!(!document.querySelector('#accueil').hidden || !!document.querySelector('#charge')?.offsetParent); } catch {} if (m!==avant) { avant = m; parent.postMessage({ jeu:m ? 'menu' : 'partie' },'*'); } }, 200); })();

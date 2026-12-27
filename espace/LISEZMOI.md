@@ -32,3 +32,9 @@ Après une modification, augmenter le `?v=30` dans `index.html` et `audio.js` po
 Modèles, musiques et bruitages : créés pour ce jeu. *La Marseillaise* et *The Star-Spangled Banner* : domaine public, arrangements originaux.
 Three.js (MIT). Voix de synthèse Kokoro (Apache 2.0), corpus SIWIS (CC-BY 4.0). Polices Lilita One et Fredoka (SIL OFL 1.1).
 La progression reste dans le navigateur ; le jeu n'envoie rien sur internet.
+
+## Partie commune du site (à refaire après chaque nouvelle version)
+
+`index.html` contient un bloc `<!-- commun -->` (aperçu de partage, icônes, bouton « ← Jeux », muet, hors ligne) et charge les bruitages et les voix après le premier écran.
+Si `index.html` ou `audio.js` est remplacé, relancer l'outil `jeux-copains-outils/allege.py` : il remet tout et refait la liste `hors-ligne.json`. Il s'arrête si le code a changé.
+Penser à changer le numéro `?v=` dès qu'un fichier change : les appareils gardent les gros fichiers en mémoire.

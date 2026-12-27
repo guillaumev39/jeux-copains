@@ -29,26 +29,32 @@ const MATIERE = (() => {
   const mats = {}; const mat = (n, o) => mats[n] || (mats[n] = pate(o));
   // ---------- Lecture ----------
   const oct = (a, b, o, i) => { let x = a/63.5, y = b/63.5, z = 1-Math.abs(x)-Math.abs(y); if (z < 0) { const u = (1-Math.abs(y))*(x>=0?1:-1), v = (1-Math.abs(x))*(y>=0?1:-1); x = u; y = v; } const l = Math.hypot(x,y,z)||1; o[i] = x/l*127; o[i+1] = y/l*127; o[i+2] = z/l*127; };
-  const cache = {}; let brut = null;
-  function deplie() { // onze suites d'octets, décodées une fois au démarrage
-    const s = atob(window.FORMES_D), D = new Uint8Array(s.length); for (let i=0;i<s.length;i++) D[i] = s.charCodeAt(i); let o = 0; const F = window.FORMES_T.map(([n, t, q]) => { const fr = new Uint16Array(256), cu = new Uint16Array(256), sy = new Uint8Array(4096); let c = 0; for (const z of q.split(' ')) { const [a, b] = z.split('.').map(v => parseInt(v,36)); fr[a] = b; cu[a] = c; sy.fill(a,c,c+b); c += b; }
-      const r = new Uint8Array(n); let p = o, x = 0; for (let i=0;i<4;i++) x = x*256+D[p++]; for (let i=0;i<n;i++) { const m = x&4095, v = sy[m]; r[i] = v; x = fr[v]*(x>>>12)+m-cu[v]; while (x < 0x800000) x = ((x<<8)|D[p++])>>>0; } o += t; return { r, i:0 }; });
-    const esc = f => { const v = f.r[f.i++]; return v<254 ? v : v===254 ? 254+f.r[f.i++] : f.r[f.i++]+f.r[f.i++]*256; }, un = v => v&1 ? -(v+1)/2 : v/2; brut = {};
-    for (const k in window.FORMES) { const { n, f, lo, hi, q, os } = window.FORMES[k], idx = n<65536 ? new Uint16Array(f) : new Uint32Array(f), p = new Float32Array(n*3), no = new Int8Array(n*3), c = new Uint8Array(n*3); let h = 0; for (let i=0;i<f;i++) { const v = esc(F[0]); idx[i] = h-v; if (!v) h++; }
-      const a = [0,0,0], z = [0,0,0], e = [0,1,2].map(j => (hi[j]-lo[j])/q[j]); let u = 0, w = 0, ow = 0; const si = os && new Uint8Array(n*4), sw = os && new Uint8Array(n*4);
-      for (let i=0;i<n;i++) { for (let j=0;j<3;j++) { a[j] += un(esc(F[1+j])); p[i*3+j] = lo[j]+a[j]*e[j]; } u = (u+un(F[4].r[F[4].i++]))<<24>>24; w = (w+un(F[5].r[F[5].i++]))<<24>>24; oct(u, w, no, i*3); for (let j=0;j<3;j++) { z[j] = (z[j]+un(F[6+j].r[F[6+j].i++]))<<24>>24; } const g = z[0]; c[i*3] = Math.min(255,(g+z[1])*4+3); c[i*3+1] = Math.min(255,g*4+3); c[i*3+2] = Math.min(255,(g+z[2])*4+3);
-        if (os) { ow = (ow+un(F[10].r[F[10].i++]))<<24>>24; const W = ow>=63 ? 255 : ow*4; si[i*4] = F[9].r[F[9].i++]; sw[i*4] = W; sw[i*4+1] = 255-W; } }
-      brut[k] = { p, no, c, idx, si, sw, os }; } window.FORMES_D = window.FORMES_T = null; }
+  // Chaque forme a son petit fichier, lu quand elle doit se montrer. En attendant, geo() rend une géométrie vide qui se remplit toute seule.
+  const cache = {}, attendus = new Map(), fil = []; let actifs = 0, libre = false;
+  const TABLES = window.FORMES_T.map(q => { const fr = new Uint16Array(256), cu = new Uint16Array(256), sy = new Uint8Array(4096); let c = 0; for (const z of q.split(' ')) { const [a, b] = z.split('.').map(v => parseInt(v,36)); fr[a] = b; cu[a] = c; sy.fill(a,c,c+b); c += b; } return { fr, cu, sy }; });
+  function remplit(k, buf) { // onze suites d'octets
+    const D = new Uint8Array(buf), vue = new DataView(buf); let o = 88; const F = TABLES.map(({ fr, cu, sy }, j) => { const n = vue.getUint32(j*8,true), t = vue.getUint32(j*8+4,true), r = new Uint8Array(n); if (n) { let p = o, x = 0; for (let i=0;i<4;i++) x = x*256+D[p++]; for (let i=0;i<n;i++) { const m = x&4095, v = sy[m]; r[i] = v; x = fr[v]*(x>>>12)+m-cu[v]; while (x < 0x800000) x = ((x<<8)|D[p++])>>>0; } } o += t; return { r, i:0 }; });
+    const esc = f => { const v = f.r[f.i++]; return v<254 ? v : v===254 ? 254+f.r[f.i++] : f.r[f.i++]+f.r[f.i++]*256; }, un = v => v&1 ? -(v+1)/2 : v/2;
+    const { n, f, lo, hi, q, os } = window.FORMES[k], idx = n<65536 ? new Uint16Array(f) : new Uint32Array(f), p = new Float32Array(n*3), no = new Int8Array(n*3), c = new Uint8Array(n*3); let h = 0; for (let i=0;i<f;i++) { const v = esc(F[0]); idx[i] = h-v; if (!v) h++; }
+    const a = [0,0,0], z = [0,0,0], e = [0,1,2].map(j => (hi[j]-lo[j])/q[j]); let u = 0, w = 0, ow = 0; const si = os && new Uint8Array(n*4), sw = os && new Uint8Array(n*4);
+    for (let i=0;i<n;i++) { for (let j=0;j<3;j++) { a[j] += un(esc(F[1+j])); p[i*3+j] = lo[j]+a[j]*e[j]; } u = (u+un(F[4].r[F[4].i++]))<<24>>24; w = (w+un(F[5].r[F[5].i++]))<<24>>24; oct(u, w, no, i*3); for (let j=0;j<3;j++) { z[j] = (z[j]+un(F[6+j].r[F[6+j].i++]))<<24>>24; } const g = z[0]; c[i*3] = Math.min(255,(g+z[1])*4+3); c[i*3+1] = Math.min(255,g*4+3); c[i*3+2] = Math.min(255,(g+z[2])*4+3);
+      if (os) { ow = (ow+un(F[10].r[F[10].i++]))<<24>>24; const W = ow>=63 ? 255 : ow*4; si[i*4] = F[9].r[F[9].i++]; sw[i*4] = W; sw[i*4+1] = 255-W; } }
+    pose(geo(k), { p, no, c, idx, si, sw, os }); geo(k).userData.pret = true; }
+  function pose(g, { p, no, c, idx, si, sw, os }) { g.setAttribute('position', new THREE.BufferAttribute(p,3)); g.setAttribute('normal', new THREE.BufferAttribute(no,3,true)); g.setAttribute('color', new THREE.BufferAttribute(c,3,true)); g.setIndex(new THREE.BufferAttribute(idx,1)); if (os) { g.setAttribute('skinIndex', new THREE.BufferAttribute(si,4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw,4,true)); } }
   function geo(k) {
-    if (cache[k]) return cache[k]; if (!window.FORMES?.[k]) return null; if (!brut) deplie(); const { p, no, c, idx, si, sw, os } = brut[k]; delete brut[k];
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p,3)); g.setAttribute('normal', new THREE.BufferAttribute(no,3,true)); g.setAttribute('color', new THREE.BufferAttribute(c,3,true)); g.setIndex(new THREE.BufferAttribute(idx,1));
-    if (os) { g.setAttribute('skinIndex', new THREE.BufferAttribute(si,4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw,4,true)); g.userData.os = os; }
-    g.computeBoundingBox(); g.computeBoundingSphere(); return cache[k] = g;
+    if (cache[k]) return cache[k]; const f = window.FORMES?.[k]; if (!f) return null; const g = new THREE.BufferGeometry(), os = f.os;
+    pose(g, { p:new Float32Array(9), no:new Int8Array(9), c:new Uint8Array(9), idx:new Uint16Array(3), si:os && new Uint8Array(12), sw:os && new Uint8Array(12).fill(255), os }); if (os) g.userData.os = os;
+    g.boundingBox = new THREE.Box3(new THREE.Vector3(...f.lo), new THREE.Vector3(...f.hi)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere()); return cache[k] = g;
   }
+  // « v_avion » désigne aussi v_avion_0, v_avion_1… ; « x_ » tout le décor
+  const famille = c => window.FORMES[c] ? [c] : Object.keys(window.FORMES).filter(k => k.startsWith(c.endsWith('_') || c==='x_nuage' ? c : c+'_')), pret = c => famille(c).every(k => cache[k]?.userData.pret);
+  function suivant() { while (actifs < 6 && fil.length && (libre || fil[0].vite)) { const t = fil.shift(); actifs++; fetch(FICHIERS.formes(t.k)).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => remplit(t.k,b)).catch(() => attendus.delete(t.k)).then(() => { actifs--; t.ok(); suivant(); }); } }
+  function veut(l, vite = false) { const p = []; for (const k of new Set(l.flatMap(famille))) { let t = attendus.get(k); if (!t) { t = { k, vite }; t.p = new Promise(ok => t.ok = ok); attendus.set(k,t); vite ? fil.unshift(t) : fil.push(t); } else if (vite && !t.vite) { t.vite = true; const i = fil.indexOf(t); if (i > 0) fil.unshift(...fil.splice(i,1)); } p.push(t.p); } suivant(); return Promise.all(p); }
+  const ouvre = () => { libre = true; suivant(); };
   // Version légère, pour ce qui est tout petit à l'écran : on ne garde qu'un point par case d'une grille (mêmes données, moins de triangles)
   const maigres = new Map();
   function leger(g, n = 13, plat = false) {
-    if (!g?.index) return g; if (maigres.has(g)) return maigres.get(g); const P = g.attributes.position, N = g.attributes.normal, K = g.attributes.color, b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), t = Math.max(b.max.x-b.min.x, b.max.y-b.min.y, b.max.z-b.min.z)/n, vu = new Map(), qui = new Uint32Array(P.count);
+    if (!g?.index || !g.userData.pret) return g; if (maigres.has(g)) return maigres.get(g); const P = g.attributes.position, N = g.attributes.normal, K = g.attributes.color, b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), t = Math.max(b.max.x-b.min.x, b.max.y-b.min.y, b.max.z-b.min.z)/n, vu = new Map(), qui = new Uint32Array(P.count);
     for (let i=0;i<P.count;i++) { const c = K ? (K.getX(i)*5|0)*36+(K.getY(i)*5|0)*6+(K.getZ(i)*5|0) : 0, k = ((((P.getX(i)-b.min.x)/t|0)*64+((P.getY(i)-b.min.y)/t|0))*64+((P.getZ(i)-b.min.z)/t|0))*1728+c*8+(plat ? (N.getY(i)>0?2:0) : (N.getX(i)>0?1:0)+(N.getY(i)>0?2:0)+(N.getZ(i)>0?4:0)); let r = vu.get(k); if (r === undefined) vu.set(k, r = i); qui[i] = r; }
     const I = g.index.array, o = []; for (let i=0;i<I.length;i+=3) { const x = qui[I[i]], y = qui[I[i+1]], z = qui[I[i+2]]; if (x!==y && y!==z && x!==z) o.push(x,y,z); }
     return maigre(g, qui, o);
@@ -83,5 +89,5 @@ const MATIERE = (() => {
       fragmentShader:'varying vec3 d;uniform vec3 a,b,c,e;void main(){vec3 n=normalize(d);vec3 k=n.y>0.?mix(b,a,pow(n.y,.55)):mix(b,c,pow(-n.y,.4));float s=max(0.,dot(n,normalize(vec3(-.55,.62,.55))));k+=e*(pow(s,18.)*2.2+pow(s,90.)*7.);gl_FragColor=vec4(k,1.);}' })));
     const pm = new THREE.PMREMGenerator(rend), t = pm.fromScene(s, .02).texture; pm.dispose(); return t;
   }
-  return { pate, mat, geo, leger, legereTerre, vivant, anime, ambiance, U, GRAIN, a: k => !!window.FORMES?.[k] };
+  return { veut, pret, ouvre, pate, mat, geo, leger, legereTerre, vivant, anime, ambiance, U, GRAIN, a: k => !!window.FORMES?.[k] };
 })();

@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Bataille de Chars</title>
+<!-- commun -->
+<meta name="description" content="Un duel de tanks vu de dessus, seul ou à deux. Gratuit, sans pub, sans compte.">
+<meta name="theme-color" content="#0e1014">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Les jeux des copains">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Bataille de Chars">
+<meta property="og:description" content="Un duel de tanks vu de dessus, seul ou à deux. Gratuit, sans pub, sans compte.">
+<meta property="og:url" content="https://jeux.koyume.fr/chars/">
+<meta property="og:image" content="https://jeux.koyume.fr/partage/chars.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/commun.js" data-jeu="chars"></script>
+<!-- /commun -->
 <style>
   :root{
     --bleu:#3b6fd6;
@@ -115,10 +134,14 @@
     position:fixed; appearance:none; font:inherit; font-size:16px; font-weight:700; color:#fff;
     min-width:84px; height:48px; border-radius:12px; background:#1b2333; border:2px solid #3a465c; cursor:pointer;
   }
-  #tactile.cotes #quitter{ left:12px; top:12px; }
-  #tactile.dessous #quitter{ left:50%; margin-left:-42px; bottom:var(--bas,12px); }
-  #tourne{ display:none; position:fixed; top:20px; left:0; right:0; text-align:center; font-size:15px; color:#c7cdd9; }
-  @media (orientation:portrait){ #tourne{ display:block; } }
+  #quitter{ left:calc(12px + env(safe-area-inset-left)); top:calc(12px + env(safe-area-inset-top)); display:flex; align-items:center; gap:7px; padding:0 15px 0 11px; }
+  #quitter svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  #tourne{ display:none; position:fixed; top:calc(12px + env(safe-area-inset-top)); right:14px; height:48px; align-items:center; gap:10px; font-size:16px; line-height:1.2; color:#dfe4ee; }
+  #tourne svg{ width:36px; height:36px; flex:none; fill:none; stroke:#ffc65c; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  #tourne .tel{ transform-origin:18px 18px; animation:pivote 2.8s ease-in-out infinite; }
+  @keyframes pivote{ 0%,20%{ transform:rotate(0) } 50%,80%{ transform:rotate(90deg) } 100%{ transform:rotate(0) } }
+  @media (orientation:portrait){ #tourne{ display:flex; } }
+  @media (prefers-reduced-motion:reduce){ #tourne .tel{ animation:none; transform:rotate(90deg); } }
   #menu{ overflow:auto; }
   #menu .panel{ margin:auto; }
   @media (max-height:470px){
@@ -174,7 +197,7 @@
 
   <!-- COMMANDES TACTILES -->
   <div id="tactile">
-    <div id="tourne">Tourne l'écran : le jeu sera plus grand</div>
+    <div id="tourne"><svg viewBox="0 0 36 36" aria-hidden="true"><g class="tel"><rect x="11" y="6" width="14" height="24" rx="3"/><path d="M16.500 26.500h3"/></g></svg>Tourne l'écran</div>
     <div id="pad" role="group" aria-label="Flèches : avancer, reculer, tourner">
       <svg viewBox="0 0 140 140" aria-hidden="true">
         <g data-k="KeyW"><path class="fond" d="M70 70 25 25A63 63 0 0 1 115 25Z"/><path d="M70 46V18M58 30 70 18 82 30"/></g>
@@ -183,7 +206,7 @@
         <g data-k="KeyD"><path class="fond" d="M70 70 115 25A63 63 0 0 1 115 115Z"/><path d="M97 86C94 68 102 58 120 62M110 50 121 62 108 73"/></g>
       </svg>
     </div>
-    <button id="quitter" type="button">Menu</button>
+    <button id="quitter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v9.500h4.300v-5h3.400v5H18V10"/></svg>Menu</button>
     <button id="tir" type="button">TIR</button>
   </div>
 
@@ -647,6 +670,7 @@
     if(state==='playing'){
       roundWinner = foeOf(tk);
       roundWinner.score++;
+      if(mode==='solo' && !roundWinner.isAI) try{ const d=JSON.parse(localStorage.getItem('copains-chars'))||{}; d.v=(d.v|0)+1; localStorage.setItem('copains-chars', JSON.stringify(d)); }catch(e){}
       state='roundover';
       roundTimer=ROUND_PAUSE;
     }
@@ -714,7 +738,8 @@
   }
 
   function render(){
-    ctx.setTransform(viewScale,0,0,viewScale,0,0);
+    // téléphone debout : le terrain est montré debout, les bleus en bas
+    if(debout) ctx.setTransform(0,-viewScale,viewScale,0,0,W*viewScale); else ctx.setTransform(viewScale,0,0,viewScale,0,0);
 
     // tremblement d'écran (uniquement sur le "monde", pas l'interface)
     ctx.save();
@@ -730,6 +755,7 @@
     drawVignette();
 
     ctx.restore();
+    ctx.setTransform(viewScale,0,0,viewScale,0,0);
 
     if(state==='playing' || state==='roundover') drawHUD();
     if(state==='roundover') drawBanner();
@@ -867,6 +893,7 @@
   }
 
   function drawHUD(){
+    const W=largeur(), H=hauteur();
     ctx.save();
     ctx.shadowColor='rgba(0,0,0,0.7)'; ctx.shadowBlur=6;
     ctx.textBaseline='alphabetic';
@@ -905,6 +932,7 @@
   }
 
   function drawBanner(){
+    const W=largeur(), H=hauteur();
     ctx.save();
     ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.fillRect(0,0,W,H);
     ctx.textAlign='center';
@@ -913,33 +941,37 @@
     ctx.font='800 50px "Segoe UI", Arial, sans-serif';
     ctx.fillStyle = w? w.pal.light : '#fff';
     const label = w ? (w.isAI ? "L'ordinateur" : w.name) : '';
-    ctx.fillText(label + ' gagne la manche !', W/2, H/2-6);
+    ctx.fillText(label + ' gagne la manche !', W/2, H/2-6, W-50);
     ctx.font='600 22px "Segoe UI", Arial, sans-serif'; ctx.fillStyle='#e9eef7';
     ctx.fillText('Nouvelle manche dans ' + Math.max(1, Math.ceil(roundTimer)) + '…', W/2, H/2+36);
     ctx.restore();
   }
 
   // ================== ADAPTATION TAILLE / DPR ==================
+  let debout = false;
+  const largeur = ()=> debout?H:W, hauteur = ()=> debout?W:H;
   function resize(){
     const dpr = Math.max(1, Math.min(window.devicePixelRatio||1, 2));
     const margin = 0.97, vw = window.innerWidth, vh = window.innerHeight;
-    let scale = Math.min(vw*margin/W, vh*margin/H), bas = 0;
+    let scale = Math.min(vw*margin/W, vh*margin/H), bas = 0, haut = 0; debout = false;
     // Boutons tactiles : à côté du terrain ou dessous, là où le terrain reste le plus grand, jamais dessus.
     if(corps.contains('tactile') && corps.contains('solo')){
       const p = Math.round(clamp(Math.min(vw,vh)*0.34, 116, 180)), place = p+24;
-      const cotes = Math.min((vw-2*place)/W, vh*margin/H), dessous = Math.min(vw*margin/W, (vh-place-8)/H);
-      const c = cotes>=dessous;
+      const tete = Math.round($id('quitter').getBoundingClientRect().bottom||60)+8;
+      const cotes = Math.min((vw-2*place)/W, vh*margin/H), couche = Math.min(vw*margin/W, (vh-place-tete)/H), droit = Math.min(vw*margin/H, (vh-place-tete)/W), dessous = Math.max(couche, droit);
+      const c = cotes>=dessous; debout = !c && droit>couche; haut = c ? 0 : tete;
       scale = c ? cotes : dessous; bas = c ? 0 : place;
       tac.className = c ? 'cotes' : 'dessous';
       tac.style.setProperty('--p', p+'px');
       tac.style.setProperty('--bas', (c ? Math.max(12, Math.round((vh-p)*0.3)) : 12)+'px');
       tac.style.setProperty('--cote', Math.round(c ? 12 : clamp(vw*0.04, 12, 40))+'px');
     }
-    cv.parentNode.style.bottom = bas+'px';
-    cv.style.width  = (W*scale)+'px';
-    cv.style.height = (H*scale)+'px';
-    cv.width  = Math.round(W*scale*dpr);
-    cv.height = Math.round(H*scale*dpr);
+    cv.parentNode.style.bottom = bas+'px'; cv.parentNode.style.top = haut+'px';
+    const L = largeur()*scale, Ht = hauteur()*scale;
+    cv.style.width  = L+'px';
+    cv.style.height = Ht+'px';
+    cv.width  = Math.round(L*dpr);
+    cv.height = Math.round(Ht*dpr);
     viewScale = scale*dpr;
   }
   window.addEventListener('resize', resize);

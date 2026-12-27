@@ -199,3 +199,16 @@ body.porte .tourne{opacity:.3}body:has(#choix:not([hidden])) .tourne{visibility:
 /* copie des copains : le titre en lettres */
 .relief.titre{aspect-ratio:auto;text-align:center;font-size:calc(var(--l)*.2);padding:.12em 0 .2em}.titre .relief-mot{display:table;margin:0 auto}.titre .m0{font-size:.74em;margin-bottom:-.06em}.titre .m1{font-size:1.12em}
 @media(orientation:portrait) and (max-width:700px){#logo{top:142px;--l:min(66vw,30vh)}}
+
+/* copie des copains : mot sous la barre, consigne écrite, bouton pour réécouter */
+#mot-charge{margin-top:calc(-1*clamp(28px,8vh,84px));font-size:20px;font-weight:600;color:var(--encre)}
+#langues{top:calc(var(--marge) + 62px)}
+.quoi{font-size:16px;font-weight:600;line-height:1.2;color:var(--mer2)}.quoi:empty{display:none}.quoi+b:not(:empty){margin-top:3px}
+.bulle{padding-right:180px;min-width:330px}
+.hp{width:auto;min-width:56px;padding:0 18px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;white-space:nowrap;font:600 16px/1 Fredoka,sans-serif}.hp svg{flex:none}
+#musique.coupe .oui{display:none}
+@media(max-height:560px){.bulle{padding-right:76px;min-width:0}.hp{min-width:48px;width:48px;height:48px;margin-top:-24px;padding:0;justify-content:center}.hp span{display:none}.quoi{font-size:14px}}
+@media(max-width:620px) and (orientation:portrait){.bulle{min-width:0;padding-right:14px;padding-bottom:66px}.bulle em{padding-right:0}.hp{top:auto;right:10px;bottom:10px;margin:0;height:48px}.quoi{font-size:15px}#langues{top:calc(var(--marge) + 56px)}}
+#charge:has(p:not([hidden])) #mot-charge{display:none}
+@media(max-height:560px){#charge{gap:34px}#mot-charge{margin-top:-14px;font-size:17px}}
+@media(min-width:621px) and (max-width:900px) and (orientation:portrait){#trajet{margin-left:-36px;gap:6px;padding:0 12px}}

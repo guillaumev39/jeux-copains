@@ -9,8 +9,8 @@ const A = (() => {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
     c = new (window.AudioContext||window.webkitAudioContext)(); maitre = c.createDynamicsCompressor(); maitre.threshold.value = -12; maitre.ratio.value = 5; maitre.attack.value = .004; maitre.release.value = .18; maitre.connect(c.destination);
     const g = v => { const n = c.createGain(); n.gain.value = v; return n; }; gM = g(0); gE = g(0); gV = g(0); filtre = c.createBiquadFilter(); filtre.type = 'lowpass'; filtre.frequency.value = 20000; gM.connect(filtre); filtre.connect(maitre); gE.connect(maitre); gV.connect(maitre); applique();
-    for (const [k, s] of Object.entries(SONS)) decode(s).then(b => tampons[k] = b).catch(() => {});
-    for (const [k, s] of Object.entries(VOIX)) decode(s).then(b => voixT[k] = b).catch(() => {});
+    // les bruitages et les voix sont chargés après le premier écran (voir index.html)
+    (window.SONS_PRETS || Promise.resolve()).then(() => { for (const [k, s] of Object.entries(window.SONS||{})) decode(s).then(b => tampons[k] = b).catch(() => {}); for (const [k, s] of Object.entries(window.VOIX||{})) decode(s).then(b => voixT[k] = b).catch(() => {}); });
     if (voulue) musique(voulue, true); c.resume();
   }
   function applique() { if (!c) return; const t = c.currentTime; gM.gain.setTargetAtTime(niv.musique*.62*baisse, t, .12); gE.gain.setTargetAtTime(niv.effets*.8, t, .05); gV.gain.setTargetAtTime(niv.voix*1.15, t, .05); }
@@ -25,7 +25,7 @@ const A = (() => {
     const s = c.createBufferSource(); s.buffer = voixT[n]; s.connect(gV); s.start(t+.03); voixSrc = s; prio = importance; finVoix = t+s.buffer.duration+.15; baisse = .42; applique();
     s.onended = () => { if (voixSrc===s) { baisse = 1; prio = 0; applique(); } };
   }
-  const script = n => charge[n] ??= new Promise((ok, non) => { if (window.MUSIQUES?.[n]) return ok(); const s = document.createElement('script'); s.src = `musique-${n}.js?v=30`; s.onload = ok; s.onerror = () => { delete charge[n]; non(new Error(n)); }; document.head.append(s); });
+  const script = n => charge[n] ??= new Promise((ok, non) => { if (window.MUSIQUES?.[n]) return ok(); const s = document.createElement('script'); s.src = `musique-${n}.js?v=30a`; s.onload = ok; s.onerror = () => { delete charge[n]; non(new Error(n)); }; document.head.append(s); });
   async function musique(n, force) {
     if (n===voulue && !force) return; voulue = n; if (!c || !n) return couper(); 
     try { await script(n); if (!cache.has(n)) { const b = await decode(MUSIQUES[n].s); cache.set(n, b); if (cache.size > 3) for (const k of cache.keys()) if (k!==n && k!==piste) { cache.delete(k); break; } } } catch { return; }

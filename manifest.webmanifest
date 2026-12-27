@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Les jeux des copains",
+  "short_name": "Jeux copains",
+  "description": "4 mini-jeux faits maison pour les enfants. Sans pub, sans compte, sans suivi.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7e6",
+  "theme_color": "#fff7e6",
+  "categories": ["games", "kids", "education"],
+  "icons": [
+    { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icones/icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Le Tour du Monde", "url": "/monde/" },
+    { "name": "Le Royaume des Princesses", "url": "/royaume/" },
+    { "name": "Mission Espace", "url": "/espace/" },
+    { "name": "Bataille de Chars", "url": "/chars/" }
+  ]
+}
