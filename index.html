@@ -22,7 +22,8 @@
 <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/polices/fredoka.css">
-<script src="/commun.js"></script>
+<script src="/commun.js?v=1cc9e8"></script>
+<script src="/langues/accueil.js?v=1d9192"></script>
 <style>
 :root{color-scheme:light;--encre:#1f3350;--papier:#fff7e6}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -32,6 +33,7 @@ body{background:var(--papier);color:var(--encre);font:500 18px/1.35 Fredoka,"Ari
 #menu{height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{padding:clamp(10px,2.2vh,24px) 16px clamp(10px,1.8vh,18px);text-align:center}
 h1{font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+header{position:relative}#langue{position:absolute;top:calc(12px + env(safe-area-inset-top)*0);right:14px;min-width:52px;height:48px;padding:0 18px;border-radius:24px;background:var(--encre);color:var(--papier);font-size:17px;font-weight:600}#langue b{font-weight:600}#langue b+b{display:none}
 header p{margin-top:5px;font-size:clamp(15px,1.7vw,19px);line-height:1.25;text-wrap:balance}
 nav{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);min-height:0}
 nav a{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:clamp(6px,1vh,9px);padding:clamp(12px,2.2vw,30px);color:#fff;text-decoration:none;background:var(--f);isolation:isolate}
@@ -56,15 +58,15 @@ dialog .ferme{display:block;margin:16px auto 0;min-height:48px;padding:0 26px;bo
 .scene{background:linear-gradient(#8fd3f7,#ffe3ee 62%)}.scene .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .fig{position:absolute;aspect-ratio:var(--r);bottom:2%}.cadre,.g{position:absolute;inset:0}.cq{position:absolute;display:block}.b1,.b2,.clos{display:none}
 .scene .princesse{height:78%;right:23%}.scene .licorne{height:62%;right:2%}.scene .licorne .cadre{transform:scaleX(-1)}
-@media(max-width:680px){nav{grid-template-rows:repeat(2,minmax(0,1fr))}nav span:not(.acquis){display:none}.scene .princesse{height:58%;right:36%;bottom:24%}.scene .licorne{height:44%;right:0;bottom:24%}nav small{font-size:14px;padding:4px 9px}footer button{padding:0 14px;font-size:16px}footer{gap:8px}.long{display:none}header span{display:block}#b-hors>span{display:inline-block}#b-hors>span:first-letter{text-transform:uppercase}nav [data-jeu=espace]>svg,nav [data-jeu=chars]>svg{inset:12% auto auto -32%;width:auto;height:62%;aspect-ratio:720/340}nav [data-jeu=chars]>svg{left:-46%}}
-@media(max-height:560px){#menu{min-height:0}header{display:flex;align-items:baseline;justify-content:center;gap:16px;padding:7px 12px}h1{font-size:25px}header p{margin:0;font-size:14px}nav{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}nav span:not(.acquis){display:none}h2{font-size:21px}footer{padding:5px 12px}footer button{min-height:44px}.scene .princesse{height:58%;right:36%;bottom:26%}.scene .licorne{height:40%;right:0;bottom:26%}nav [data-jeu=espace]>svg,nav [data-jeu=chars]>svg{inset:12% auto auto -32%;width:auto;height:62%;aspect-ratio:720/340}nav [data-jeu=chars]>svg{left:-46%}}
+@media(max-width:680px){nav{grid-template-rows:repeat(2,minmax(0,1fr))}nav span:not(.acquis){display:none}.scene .princesse{height:58%;right:36%;bottom:24%}.scene .licorne{height:44%;right:0;bottom:24%}nav small{font-size:14px;padding:4px 9px}footer button{padding:0 14px;font-size:16px}footer{gap:8px}.long{display:none}header{text-align:left;padding-right:80px}#langue{padding:0}#langue b{display:none}#langue b+b{display:inline}header span{display:block}#b-hors>span{display:inline-block}#b-hors>span:first-letter{text-transform:uppercase}nav [data-jeu=espace]>svg,nav [data-jeu=chars]>svg{inset:12% auto auto -32%;width:auto;height:62%;aspect-ratio:720/340}nav [data-jeu=chars]>svg{left:-46%}}
+@media(max-height:560px){#menu{min-height:0}header{display:flex;align-items:baseline;justify-content:center;gap:16px;padding:7px 12px}h1{font-size:25px}#menu header{align-items:center;min-height:54px}#langue{top:5px;height:44px;padding:0 14px}header p{margin:0;font-size:14px}nav{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}nav span:not(.acquis){display:none}h2{font-size:21px}footer{padding:5px 12px}footer button{min-height:44px}.scene .princesse{height:58%;right:36%;bottom:26%}.scene .licorne{height:40%;right:0;bottom:26%}nav [data-jeu=espace]>svg,nav [data-jeu=chars]>svg{inset:12% auto auto -32%;width:auto;height:62%;aspect-ratio:720/340}nav [data-jeu=chars]>svg{left:-46%}}
 @media(max-height:560px) and (max-width:700px){header p{display:none}}
 @media(prefers-reduced-motion:reduce){nav a>svg,.scene{transition:none}}
 </style>
 </head>
 <body>
 <main id="menu">
-  <header><h1>Les jeux des copains</h1><p><span>4 mini-jeux faits maison</span><i class="long"> · </i><span>Sans pub, sans compte, sans suivi</span></p></header>
+  <header><h1>Les jeux des copains</h1><p><span>4 mini-jeux faits maison</span><i class="long"> · </i><span>Sans pub, sans compte, sans suivi</span></p><button id="langue"></button></header>
   <nav>
     <a href="/monde/" data-jeu="monde" style="--f:#8fd0d3;--o:#23707f">
       <svg viewBox="0 0 720 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -116,6 +118,7 @@ dialog .ferme{display:block;margin:16px auto 0;min-height:48px;padding:0 26px;bo
   const NOMS = ['monde','royaume','espace','chars'], $ = s => document.querySelector(s);
   const ancien = () => { const n = location.hash.slice(1); if (NOMS.includes(n)) location.replace('/'+n+'/'); }; ancien(); addEventListener('hashchange', ancien);
   $('#chateau').innerHTML = ('<img class="fond" src="img/d_printemps.webp" alt="">'+princesse({ robe:'etoiles', couleur:'pink', couronne:'haute', cheveux:'blond', magie:'baguette' })+licorne()).replaceAll('src="img/','src="royaume/img/');
+  { const en = COPAINS.langue==='en', b = $('#langue'); if (b) { b.lang = en ? 'fr' : 'en'; b.innerHTML = en ? '<b>Français</b><b>FR</b>' : '<b>English</b><b>EN</b>'; b.setAttribute('aria-label', en ? 'Tout le site en français' : 'The whole site in English'); b.onclick = () => COPAINS.change(en ? 'fr' : 'en'); } }
   if (matchMedia('(hover:none) and (pointer:coarse)').matches) { $('#t-chars').textContent = 'Seul contre l’ordinateur'; $('[data-jeu=chars] small').textContent = 'Dès 6 ans · 1 joueur'; }
 
   // Les progrès de cet appareil, lus sur place : rien n'est envoyé nulle part.
@@ -131,15 +134,15 @@ dialog .ferme{display:block;margin:16px auto 0;min-height:48px;padding:0 26px;bo
   acquis(); addEventListener('pageshow', acquis);
 
   let effaceur; const dit = t => { $('#mot').textContent = t; $('#mot').hidden = false; clearTimeout(effaceur); effaceur = setTimeout(() => $('#mot').hidden = true, 3500); };
-  $('#partage').onclick = async () => { const url = 'https://jeux.koyume.fr/';
-    if (navigator.share) try { return await navigator.share({ title:'Les jeux des copains', text:'4 mini-jeux pour les enfants, sans pub ni compte :', url }); } catch (e) { if (e.name==='AbortError') return; }
+  $('#partage').onclick = async () => { const url = 'https://jeux.koyume.fr/'+(COPAINS.langue==='en' ? 'en/' : '');
+    if (navigator.share) try { return await navigator.share({ title:COPAINS.t('Les jeux des copains'), text:COPAINS.t('4 mini-jeux pour les enfants, sans pub ni compte :'), url }); } catch (e) { if (e.name==='AbortError') return; }
     try { await navigator.clipboard.writeText(url); dit('Lien copié : colle-le dans un message.'); } catch { dit('Le lien à partager : jeux.koyume.fr'); } };
 
   // ---------- Hors ligne : on télécharge un jeu entier, à la demande ----------
   const TITRES = Object.fromEntries(NOMS.map(n => [n, $(`nav [data-jeu=${n}] h2`).textContent])), boite = $('#hors'); let liste = null;
   if (!('caches' in window) || !('serviceWorker' in navigator)) $('#b-hors').hidden = true;
-  const gros = u => /\.(mp3|m4a|bin|webp|jpe?g|png)$/.test(u.pathname) || /^\/monde\/drapeaux\//.test(u.pathname) || /^\/espace\/(modeles|sons|voix|musique[\w-]*)\.js$/.test(u.pathname) || /\/three\.js$/.test(u.pathname); // même règle que sw.js
-  const fichiers = n => { const j = liste.jeux[n]; let l = 'fr'; try { l = JSON.parse(localStorage.getItem('copains-monde')).lang==='en' ? 'en' : 'fr'; } catch {} return [...j.f, ...(j[l]||[])]; };
+  const gros = u => /\.(mp3|m4a|bin|webp|jpe?g|png)$/.test(u.pathname) || /^\/monde\/drapeaux\//.test(u.pathname) || /^\/espace\/(modeles|sons|voix[\w-]*|musique[\w-]*)\.js$/.test(u.pathname) || /\/three\.js$/.test(u.pathname); // même règle que sw.js
+  const fichiers = n => { const j = liste.jeux[n]; return [...j.f, ...(j[COPAINS.langue]||[])]; };
   const manque = async f => { const c = [await caches.open('koyume-media-v1'), await caches.open('koyume-app-v1')], la = new Set(); for (const x of c) for (const r of await x.keys()) { const u = new URL(r.url); la.add(u.pathname+u.search); } return f.filter(x => !la.has(x[0])); };
   const mo = f => (f.reduce((a,x) => a+x[1],0)/1e6).toLocaleString('fr-FR',{ maximumFractionDigits:f.reduce((a,x) => a+x[1],0)<1e6 ? 2 : 0 })+' Mo';
   async function charge(n, b, i) { b.disabled = true; const f = [...liste.commun.map(u => [u,1]), ...fichiers(n)], reste = await manque(f), tot = reste.reduce((a,x) => a+x[1],0)||1; let fait = 0, rate = 0; navigator.storage?.persist?.().catch(() => {});
@@ -150,7 +153,7 @@ dialog .ferme{display:block;margin:16px auto 0;min-height:48px;padding:0 26px;bo
     i.textContent = !m.length ? 'Marche sans internet' : rate ? 'Le réseau a coupé, il reste '+mo(m) : mo(m)+(m.length<f.length*.5 ? ' à finir' : ''); }
   $('#b-hors').onclick = async () => { const ul = boite.querySelector('ul'); ul.replaceChildren(); boite.showModal();
     try { liste = await fetch('/hors-ligne.json', { cache:'no-cache' }).then(r => { if (!r.ok) throw 0; caches.open('koyume-app-v1').then(c => c.put('/hors-ligne.json', r.clone())); return r.clone().json(); }).catch(async () => (await caches.match('/hors-ligne.json')).json()); } catch { const li = document.createElement('li'); li.textContent = 'Il faut internet pour voir la liste des téléchargements.'; return ul.append(li); }
-    for (const n of NOMS) { const li = document.createElement('li'), t = document.createElement('b'), i = document.createElement('i'), b = document.createElement('button'); t.textContent = TITRES[n]; li.append(t,i,b); ul.append(li); b.setAttribute('aria-label','Télécharger '+TITRES[n]); b.onclick = () => charge(n,b,i); await etat(n,b,i); } };
+    for (const n of NOMS) { const li = document.createElement('li'), t = document.createElement('b'), i = document.createElement('i'), b = document.createElement('button'); t.textContent = COPAINS.t(TITRES[n]); li.append(t,i,b); ul.append(li); b.setAttribute('aria-label','Télécharger '+TITRES[n]); b.onclick = () => charge(n,b,i); await etat(n,b,i); } };
   boite.querySelector('.ferme').onclick = () => boite.close(); boite.onclick = e => { if (e.target===boite) boite.close(); };
 }
 </script>

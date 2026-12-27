@@ -21,11 +21,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="/commun.js" data-jeu="royaume"></script>
+<script src="/commun.js?v=1cc9e8" data-jeu="royaume"></script>
+<script src="/langues/royaume.js?v=7581e9"></script>
 <!-- /commun -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="/polices/fredoka.css">
-<link rel="stylesheet" href="style.css?v=774631">
+<link rel="stylesheet" href="style.css?v=5d018e">
 </head>
 <body>
 <section id="accueil">
@@ -70,11 +71,12 @@
 <div id="charge" aria-hidden="true"><div class="fig-charge"></div><div class="barre"><i></i></div><small id="mot-charge">Le château se réveille…</small></div>
 
 <script src="phrases.js?v=43ab88"></script>
+<script src="anglais.js?v=185d31"></script>
 <script src="images.js?v=3950ed"></script>
 <script src="dessins.js?v=74dcb1"></script>
-<script src="son.js?v=eb11b3"></script>
+<script src="son.js?v=63f985"></script>
 <script src="magie.js?v=6fe7ac"></script>
-<script src="jeu.js?v=235f10"></script>
+<script src="jeu.js?v=3e405e"></script>
 <script>
 // Copie pour les copains : dit à la page d'accueil si on est au menu ou en pleine partie.
 (() => { let avant; setInterval(() => { let m = true; try { m = !!(!document.querySelector('#accueil').hidden && document.querySelector('#parents').hidden && !document.querySelector('#accueil').classList.contains('vue')); } catch {} if (m!==avant) { avant = m; parent.postMessage({ jeu:m ? 'menu' : 'partie' },'*'); } }, 200); })();

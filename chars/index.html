@@ -22,7 +22,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="/commun.js" data-jeu="chars"></script>
+<script src="/commun.js?v=1cc9e8" data-jeu="chars"></script>
+<script src="/langues/chars.js?v=f2f3b9"></script>
 <!-- /commun -->
 <style>
   :root{
@@ -892,6 +893,7 @@
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
 
+  const dit = COPAINS.t; // le français, ou l'anglais de langues/chars.js
   function drawHUD(){
     const W=largeur(), H=hauteur();
     ctx.save();
@@ -900,13 +902,13 @@
     // scores
     ctx.font='800 26px "Segoe UI", Arial, sans-serif';
     ctx.textAlign='left';  ctx.fillStyle=PAL_BLEU.light;
-    ctx.fillText('BLEU  '+tanks[0].score, 26, 40);
+    ctx.fillText(dit('BLEU')+'  '+tanks[0].score, 26, 40);
     ctx.textAlign='right'; ctx.fillStyle=PAL_ROUGE.light;
-    ctx.fillText((mode==='solo'?'IA':'ROUGE')+'  '+tanks[1].score, W-26, 40);
+    ctx.fillText(dit(mode==='solo'?'IA':'ROUGE')+'  '+tanks[1].score, W-26, 40);
     // mode au centre
     ctx.textAlign='center'; ctx.font='600 14px "Segoe UI", Arial, sans-serif';
     ctx.fillStyle='rgba(255,255,255,0.65)';
-    ctx.fillText(mode==='solo'?'SOLO':'2 JOUEURS', W/2, 30);
+    ctx.fillText(dit(mode==='solo'?'SOLO':'2 JOUEURS'), W/2, 30);
     // munitions restantes (petits points)
     drawAmmo(tanks[0], 28, 52, 1, PAL_BLEU.light);
     drawAmmo(tanks[1], W-28, 52, -1, PAL_ROUGE.light);
@@ -917,9 +919,9 @@
     ctx.save();
     ctx.shadowColor='rgba(0,0,0,0.7)'; ctx.shadowBlur=4;
     ctx.font='600 12px "Segoe UI", Arial, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.45)';
-    ctx.textAlign='left';  ctx.fillText('Z Q S D + Espace', 26, H-16);
-    ctx.textAlign='right'; ctx.fillText(mode==='solo'?'Ordinateur':'Flèches + Entrée', W-26, H-16);
-    ctx.textAlign='center'; ctx.fillText('Échap : menu', W/2, H-16);
+    ctx.textAlign='left';  ctx.fillText(dit('Z Q S D + Espace'), 26, H-16);
+    ctx.textAlign='right'; ctx.fillText(dit(mode==='solo'?'Ordinateur':'Flèches + Entrée'), W-26, H-16);
+    ctx.textAlign='center'; ctx.fillText(dit('Échap : menu'), W/2, H-16);
     ctx.restore();
   }
   function drawAmmo(tk, x, y, dir, col){
@@ -941,9 +943,9 @@
     ctx.font='800 50px "Segoe UI", Arial, sans-serif';
     ctx.fillStyle = w? w.pal.light : '#fff';
     const label = w ? (w.isAI ? "L'ordinateur" : w.name) : '';
-    ctx.fillText(label + ' gagne la manche !', W/2, H/2-6, W-50);
+    ctx.fillText(dit(label + ' gagne la manche !'), W/2, H/2-6, W-50);
     ctx.font='600 22px "Segoe UI", Arial, sans-serif'; ctx.fillStyle='#e9eef7';
-    ctx.fillText('Nouvelle manche dans ' + Math.max(1, Math.ceil(roundTimer)) + '…', W/2, H/2+36);
+    ctx.fillText(dit('Nouvelle manche dans ' + Math.max(1, Math.ceil(roundTimer)) + '…'), W/2, H/2+36);
     ctx.restore();
   }
 

@@ -212,3 +212,7 @@ body.porte .tourne{opacity:.3}body:has(#choix:not([hidden])) .tourne{visibility:
 #charge:has(p:not([hidden])) #mot-charge{display:none}
 @media(max-height:560px){#charge{gap:34px}#mot-charge{margin-top:-14px;font-size:17px}}
 @media(min-width:621px) and (max-width:900px) and (orientation:portrait){#trajet{margin-left:-36px;gap:6px;padding:0 12px}}
+/* la langue se choisit avec le bouton commun, en haut */
+#langues{display:none!important}
+/* tablette debout : « Parents » passe en haut, il cachait « Se promener » */
+@media(min-width:621px) and (max-width:900px) and (orientation:portrait){#b-parents{bottom:auto;top:calc(var(--marge) + 78px)}}

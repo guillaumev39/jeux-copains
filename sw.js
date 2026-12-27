@@ -1,6 +1,6 @@
 // Jouer sans internet. Changer le numéro de APP seulement si le format des pages change : les anciens caches sont alors effacés.
 const APP = 'koyume-app-v1', MEDIA = 'koyume-media-v1';
-const COQUILLE = ['/','/404.html','/commun.js','/manifest.webmanifest','/favicon.svg','/favicon.ico','/icones/icone-192.png','/polices/fredoka.css','/polices/fredoka-500.woff2','/polices/fredoka-600.woff2','/polices/fredoka-700.woff2'];
+const COQUILLE = ['/','/404.html','/commun.js?v=1cc9e8','/langues/accueil.js?v=1d9192','/manifest.webmanifest','/favicon.svg','/favicon.ico','/icones/icone-192.png','/polices/fredoka.css','/polices/fredoka-500.woff2','/polices/fredoka-600.woff2','/polices/fredoka-700.woff2'];
 
 // Rien de gros à l'installation, et pas de skipWaiting : une partie en cours garde sa version jusqu'à la fermeture.
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(COQUILLE))));
@@ -10,7 +10,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 })()));
 
 // La même règle est écrite dans index.html (bouton « Jouer hors ligne »).
-const gros = u => /\.(mp3|m4a|bin|webp|jpe?g|png)$/.test(u.pathname) || /^\/monde\/drapeaux\//.test(u.pathname) || /^\/espace\/(modeles|sons|voix|musique[\w-]*)\.js$/.test(u.pathname) || /\/three\.js$/.test(u.pathname);
+const gros = u => /\.(mp3|m4a|bin|webp|jpe?g|png)$/.test(u.pathname) || /^\/monde\/drapeaux\//.test(u.pathname) || /^\/espace\/(modeles|sons|voix[\w-]*|musique[\w-]*)\.js$/.test(u.pathname) || /\/three\.js$/.test(u.pathname);
 async function garde(nom, cle, rep) { if (rep.status!==200 || rep.redirected) return; try { await (await caches.open(nom)).put(cle, rep); } catch {} }
 const cherche = req => caches.match(req, { ignoreVary:true }); // où qu'il soit rangé
 // Une fois par réveil : jette les anciennes versions d'un même fichier (?v=…), la plus récente est la dernière rangée.

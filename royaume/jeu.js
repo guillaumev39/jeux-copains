@@ -104,7 +104,7 @@ async function choisir(o, { cartes, bon, ask, non, oui, avant = '', trouve }) {
 }
 
 // ---------- Les petits jeux ----------
-const INITIALES = { L:'unicorn', P:'butterfly', S:'sun', O:'bear', F:'flower', C:'crown', D:'diamond', B:'wand', G:'cake', A:'tree', E:'star' };
+const INITIALES = COPAINS.langue==='en' ? INITIALES_EN : { L:'unicorn', P:'butterfly', S:'sun', O:'bear', F:'flower', C:'crown', D:'diamond', B:'wand', G:'cake', A:'tree', E:'star' };
 let regleVue = false; const x_ = b => b.textContent, connus = () => { let n = 0; while (n<10 && (niv('#'+(n+1)) || niv('C'+(n+1)) || niv('Q'+(n+1)))) n++; return n; };
 const possible = j => j==='prenom' ? lettresNom().length>1 && lettresNom().length<9 : j==='suite' ? connus()>=3 : j==='initiale' ? Object.keys(INITIALES).filter(x => niv('L'+x)>0).length>1 : true;
 const perles = n => `<span class="perles">${'<i></i>'.repeat(n)}</span>`;

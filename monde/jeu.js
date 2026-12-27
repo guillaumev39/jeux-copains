@@ -7,7 +7,7 @@
   const neuf = () => ({ v:1, raz:0, maj:0, lang:'fr', musique:true, jours:0, veh:'avion', vehs:['avion'], dinos:[], fini:false, recents:[], pays:{} });
   let E = neuf(), nuage = null, pret = false;
   try { const s = JSON.parse(localStorage.getItem(CLE)); if (s?.v===1) E = Object.assign(neuf(), s); } catch {}
-  if (!E.pays) E.pays = {}; if (!['fr','en'].includes(E.lang)) E.lang = 'fr'; if (!['avion','fusee','ptero','helico','soucoupe','dragon'].includes(E.veh)) E.veh = 'avion';
+  if (!E.pays) E.pays = {}; E.lang = COPAINS.langue; if (!['avion','fusee','ptero','helico','soucoupe','dragon'].includes(E.veh)) E.veh = 'avion';
   const fiche = id => E.pays[id] || (E.pays[id] = { n:0, ok:0, ko:0, due:0, serie:0, vu:0 });
   const connus = () => PAYS.filter(p => E.pays[p.id]?.n > 0), niveau = id => E.pays[id]?.n || 0, marins = () => LIEUX.filter(p => E.pays[p.id]?.n > 0);
   function fusion(a, b) { // deux appareils : on garde le plus avancé, pays par pays
@@ -227,7 +227,7 @@
   for (const [s,v] of [['#gauche',-1],['#droite',1]]) { const b = $(s); b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); if (M.libre) M.tourne = v; }); for (const x of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(x, () => M.tourne = 0); }
   { const b = $('#b-parents'); let h; b.addEventListener('pointerdown', () => { b.classList.add('tenu'); h = setTimeout(() => { b.classList.remove('tenu'); passe(parents); }, 1500); }); for (const x of ['pointerup','pointerleave','pointercancel']) b.addEventListener(x, () => { clearTimeout(h); b.classList.remove('tenu'); }); b.addEventListener('keydown', e => { if (e.key==='Enter') parents(); }); }
   addEventListener('keydown', e => { if (e.key==='ArrowLeft'||e.key==='ArrowRight') { if (M.libre) M.tourne = e.key==='ArrowLeft'?-1:1; } else if (e.key==='ArrowUp'||e.key==='ArrowDown') { if (M.libre) { M.monte = e.key==='ArrowUp'?1:-1; e.preventDefault(); } } else if ((e.key===' '||e.key==='Enter') && suivant && document.activeElement?.tagName!=='BUTTON') { e.preventDefault(); suivant(); } else if (e.key==='Escape' && mode!=='accueil' && !document.fullscreenElement) accueil(); }); addEventListener('keyup', e => { if (/Arrow/.test(e.key)) M.tourne = M.monte = 0; });
-  const changeLangue = l => { E.lang = l; sauve(); SON.init(); SON.fx('clic'); SON.langue(l); accueil(); enFond(); };
+  const changeLangue = l => { E.lang = l; sauve(); SON.init(); SON.fx('clic'); SON.langue(l); COPAINS.change(l); };
   for (const b of document.querySelectorAll('#langues button')) b.onclick = () => changeLangue(b.dataset.l);
 
   // ---------- Chargement ----------

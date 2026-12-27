@@ -51,9 +51,9 @@ const SCENETTE = (() => {
 
 // ---------- Chargement ----------
 (() => {
-  const $ = s => document.querySelector(s); let langue = 'fr'; try { langue = JSON.parse(localStorage.getItem('copains-monde'))?.lang==='en' ? 'en' : 'fr'; } catch {}
+  const $ = s => document.querySelector(s); const langue = COPAINS.langue;
   DECOR.logo($('#charge h1'), langue, document.title); DECOR.dessine(); document.body.classList.add('pret');
-  const V = {"three":"b59105","textes":"8f4d86","pays2":"3eb5b7","donnees":"cca6a7","carte":"ae2039","mers":"7835cb","matiere":"c12b29","modeles":"7020e3","monde":"74a616","son":"25fec2","jeu":"4ee61f"}, L = [["three",30],["textes",2],["pays2",2],["donnees",4],["carte",12],["mers",2],["matiere",2],["modeles",2],["monde",5],["son",1],["jeu",3]], tot = L.reduce((a,x) => a+x[1],0); let fait = 0;
+  const V = {"three":"b59105","textes":"8f4d86","pays2":"3eb5b7","donnees":"cca6a7","carte":"ae2039","mers":"7835cb","matiere":"c12b29","modeles":"7020e3","monde":"74a616","son":"25fec2","jeu":"204472"}, L = [["three",30],["textes",2],["pays2",2],["donnees",4],["carte",12],["mers",2],["matiere",2],["modeles",2],["monde",5],["son",1],["jeu",3]], tot = L.reduce((a,x) => a+x[1],0); let fait = 0;
   // un petit mot sous la barre
   const MOTS = { fr:['On gonfle les nuages…','L’avion fait le plein…','Les animaux se réveillent…','L’avion décolle…'], en:['Puffing up the clouds…','Filling up the plane…','Waking up the animals…','The plane is taking off…'] }[langue];
   const mot = x => { const e = $('#mot-charge'), t = MOTS[Math.min(3,Math.floor(x*4))]; if (e && e.textContent!==t) e.textContent = t; }; mot(0);

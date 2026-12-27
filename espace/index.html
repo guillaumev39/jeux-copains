@@ -21,7 +21,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="/commun.js" data-jeu="espace"></script>
+<script src="/commun.js?v=1cc9e8" data-jeu="espace"></script>
+<script src="/langues/espace.js?v=ddce55"></script>
 <!-- /commun -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="police.css?v=30a">
@@ -44,7 +45,7 @@
   for (const [n, p] of L) { const s = document.createElement('script'); s.src = n+'?v=30a'; s.async = false; s.onload = () => { f += p; C.querySelector('u').style.transform = `scaleX(${f/T})`; }; s.onerror = () => rate('Le jeu n’a pas pu se charger. Vérifie ta connexion et recharge la page.'); document.body.append(s); }
 })();
 // Les bruitages et les voix arrivent après le premier écran.
-window.SONS_PRETS = new Promise(ok => { const t = setInterval(() => { if (!window.PRET) return; clearInterval(t); Promise.all(['sons.js','voix.js'].map(n => new Promise(r => { const s = document.createElement('script'); s.src = n+'?v=30a'; s.onload = s.onerror = r; document.body.append(s); }))).then(ok); }, 150); });
+window.SONS_PRETS = new Promise(ok => { const t = setInterval(() => { if (!window.PRET) return; clearInterval(t); Promise.all(['sons.js', COPAINS.langue==='en' ? 'voix-en.js' : 'voix.js'].map(n => new Promise(r => { const s = document.createElement('script'); s.src = n+'?v=30a'; s.onload = s.onerror = r; document.body.append(s); }))).then(ok); }, 150); });
 </script>
 </body>
 </html>

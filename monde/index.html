@@ -21,12 +21,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="/commun.js" data-jeu="monde"></script>
+<script src="/commun.js?v=1cc9e8" data-jeu="monde"></script>
+<script src="/langues/monde.js?v=d8cc16"></script>
 <!-- /commun -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="/polices/fredoka.css">
 <link rel="stylesheet" href="/polices/carte.css">
-<link rel="stylesheet" href="style.css?v=14bd48">
+<link rel="stylesheet" href="style.css?v=46c27c">
 </head>
 <body class="attend">
 <canvas id="c" aria-label="Planète en 3D"></canvas>
@@ -68,7 +69,7 @@
 <section id="parents" class="voile page" hidden><div class="feuille"></div></section>
 
 <script src="images.js?v=26a039"></script>
-<script src="interface.js?v=d22fc6"></script>
+<script src="interface.js?v=f6eca6"></script>
 <script>
 // Copie pour les copains : dit à la page d'accueil si on est au menu ou en pleine partie.
 (() => { let avant; setInterval(() => { let m = true; try { m = !!(!document.querySelector('#accueil').hidden || !!document.querySelector('#charge')?.offsetParent); } catch {} if (m!==avant) { avant = m; parent.postMessage({ jeu:m ? 'menu' : 'partie' },'*'); } }, 200); })();

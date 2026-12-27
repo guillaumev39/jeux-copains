@@ -33,6 +33,11 @@ Modèles, musiques et bruitages : créés pour ce jeu. *La Marseillaise* et *The
 Three.js (MIT). Voix de synthèse Kokoro (Apache 2.0), corpus SIWIS (CC-BY 4.0). Polices Lilita One et Fredoka (SIL OFL 1.1).
 La progression reste dans le navigateur ; le jeu n'envoie rien sur internet.
 
+## Anglais
+
+Le jeu reste écrit en français. En anglais, `/langues/espace.js` traduit les textes affichés et `voix-en.js` remplace `voix.js`.
+Toute phrase nouvelle ou modifiée est à ajouter dans `/langues/espace.js` ; une phrase dite par la voix, dans `jeux-copains-outils/voix_en.py`.
+
 ## Partie commune du site (à refaire après chaque nouvelle version)
 
 `index.html` contient un bloc `<!-- commun -->` (aperçu de partage, icônes, bouton « ← Jeux », muet, hors ligne) et charge les bruitages et les voix après le premier écran.

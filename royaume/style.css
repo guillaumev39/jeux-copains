@@ -205,3 +205,5 @@ section{position:fixed;inset:0;overflow:hidden}
 @media(max-height:560px) and (orientation:landscape){#consigne{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:10px;transform:none;max-width:44vw;padding-left:16px;gap:10px}#consigne p{font-size:16px}#consigne button{width:50px;padding:0;justify-content:center}#consigne span{display:none}}
 /* robes : le bouton muet passe sous « J'ai fini » */
 body:has(#robes:not([hidden])) .c-muet{top:calc(112px + env(safe-area-inset-top))}
+/* téléphone debout : « Parents » passe sous le bouton du son, à côté il y a la langue */
+@media(max-width:620px) and (orientation:portrait){#b-parents{right:calc(12px + env(safe-area-inset-right));top:calc(74px + env(safe-area-inset-top));padding:0 11px;font-size:13px}}

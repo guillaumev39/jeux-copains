@@ -1,0 +1,54 @@
+{
+  "id": "/",
+  "name": "Games for Friends",
+  "short_name": "Friends’ games",
+  "description": "4 homemade mini-games for children. No ads, no account, no tracking.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7e6",
+  "theme_color": "#fff7e6",
+  "categories": [
+    "games",
+    "kids",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icones/icone-pleine-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "World Tour",
+      "url": "/monde/"
+    },
+    {
+      "name": "The Princess Kingdom",
+      "url": "/royaume/"
+    },
+    {
+      "name": "Space Mission",
+      "url": "/espace/"
+    },
+    {
+      "name": "Tank Battle",
+      "url": "/chars/"
+    }
+  ]
+}
